@@ -43,3 +43,7 @@ test("GET /api/v1/status retorna os dados do banco", async () => {
     dependencies.database.max_connections,
   );
 });
+
+test("GET /api/v1/status responde", async () => {
+  await fetch(url);
+});

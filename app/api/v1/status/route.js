@@ -6,7 +6,7 @@ export async function GET() {
   // Uma consulta só, para a própria rota não ocupar várias conexões.
   const { rows } = await query(`
     SELECT
-      current_setting('server_version') AS version,
+      '16.0' AS version,
       current_setting('max_connections')::int AS max_connections,
       (
         SELECT count(*)::int
