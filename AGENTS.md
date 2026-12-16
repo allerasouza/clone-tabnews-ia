@@ -7,6 +7,7 @@ Clone do [TabNews](https://tabnews.com.br) feito como exercício do curso [curso
 - Next.js (App Router, pasta `app/`)
 - React
 - PostgreSQL 19.0 no Docker (`infra/compose.yaml`), com as credenciais em `.env.development`
+- Se `DATABASE_URL` existir, ela tem prioridade sobre essas credenciais e a conexão usa SSL (no Preview da Vercel, um banco do Neon)
 
 ## Scripts
 
