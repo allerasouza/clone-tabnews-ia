@@ -40,6 +40,10 @@ async function waitUntilReady(server, url) {
 }
 
 export default async function setup(project) {
+  // O `next start` roda em modo de produção e não lê o .env.development.
+  // Carregado aqui, vale para o servidor e para os testes.
+  process.loadEnvFile(".env.development");
+
   const port = await getFreePort();
   const url = `http://127.0.0.1:${port}`;
   // Chama o Next direto pelo Node (sem npm no meio) para que o kill

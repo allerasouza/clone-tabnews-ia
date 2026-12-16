@@ -1,0 +1,19 @@
+name: clone-tabnews-ia
+
+services:
+  database:
+    image: postgres:19.0-alpine
+    env_file:
+      - ../.env.development
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # Via TCP, porque o servidor temporário da inicialização só usa socket.
+      test: pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 1s
+      retries: 30
+
+volumes:
+  postgres-data:
